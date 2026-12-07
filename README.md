@@ -22,9 +22,10 @@ Personal [pi](https://github.com/badlogic/pi) configuration — extensions, skil
    ```bash
    cp .env.example .env
    ```
-5. (Optional) Install system tools used by some extensions:
+5. (Optional) Install system tools used by some extensions and skills:
    ```bash
-   brew install yt-dlp ffmpeg
+   brew install yt-dlp ffmpeg      # youtube-search/, video-extract/
+   brew install tmux poppler gh    # tmux/ skill, summarize/ PDFs, /review pr
    ```
 6. (Optional) Set up the PDF reader skill:
    ```bash
@@ -60,6 +61,21 @@ Avoid cloning this repo directly into `~/.pi/agent` unless it is a fresh setup. 
 - **Firecrawl** — `FIRECRAWL_API_KEY` in `.env` (used by `firecrawl-search.ts`)
 - **Google Search** — `GOOGLE_SEARCH_API_KEY` and `GOOGLE_CSE_ID` env vars, or a local `auth.json` copied from `auth.example.json` (used by `web-search/` and `google-image-search/`)
 
+## Environment variables
+
+All optional:
+
+| Variable | Default | Used by |
+|----------|---------|---------|
+| `PI_NOTIFY` | on | `notify.ts`: set to `off` to start with notifications disabled |
+| `PI_NOTIFY_MIN_SECONDS` | `15` | `notify.ts`: only notify for work that took at least this long |
+| `PI_KEEP_AWAKE` | on | `keep-awake.ts`: set to `off` to start disabled |
+| `PI_GOAL_MAX_CONTINUES` | `10` | `goal.ts`: automatic continuations in a row before the goal pauses (1-100) |
+| `PI_SOURCE_CACHE` | `~/.cache/pi-sources` | `library-source/` skill: where repository checkouts are cached |
+
+> [!NOTE]
+> On macOS, `notify.ts` sends notifications through `osascript`. If none appear, allow notifications for "Script Editor" in System Settings > Notifications, then run `/notify test`.
+
 ## Contents
 
 ### Extensions
@@ -76,11 +92,15 @@ Avoid cloning this repo directly into `~/.pi/agent` unless it is a fresh setup. 
 | `filechanges/` | Hook | Track file changes across agent runs |
 | `firecrawl-search.ts` | Tool | Web search & scrape via Firecrawl API |
 | `flow-title.ts` | UI | Animated blue gradient session header (alternative to `custom-header.ts`) |
+| `goal.ts` | Command | Standing goal pi keeps working toward until it is achieved, blocked, or paused (`/goal`) |
 | `google-image-search/` | Tool | Google image search |
+| `keep-awake.ts` | Hook | Keeps macOS from idle-sleeping while pi works (`/keep-awake`) |
 | `md-link.ts` | Command | Link a markdown file for collaborative editing (`/link-md`) |
 | `memory.ts` | Command | Persistent project memory via `MEMORY.md` (`/memory`) |
+| `notify.ts` | Hook | Desktop notification when pi finishes a long run (`/notify`) |
 | `opencode-zen-login.ts` | Provider | OpenCode Zen API key provider registration |
 | `pi-hashline/` | Tool/Hook | Collision-free edits/reads verification using xxHash32 anchored lines |
+| `review.ts` | Command | Code review of uncommitted changes, a branch, a commit, or a GitHub PR (`/review`) |
 | `rtk-wrap/` | Hook | Command optimizer wrapping terminal calls via `rtk` binary and truncating outputs |
 | `safety/` | Hook | Regex pattern blocker to stop dangerous bash execution calls |
 | `subagents/` | Tool | Spawn sub-agents (auditor, researcher, scout, worker) |
@@ -125,7 +145,10 @@ Role definitions for specialized subagents stored in the `agents/` folder:
 
 | Skill | Description |
 |-------|-------------|
+| `changelog/` | Update a CHANGELOG from commits and merged PRs since the last release, in the file's own format |
+| `commit/` | Write a commit message that follows the repo's style and create the commit |
 | `improve/` | Retrospective audit — scans config, presents findings interactively, applies approved changes |
+| `library-source/` | Read a dependency's real source: the installed copy, or a cached shallow checkout of its repo |
 | `orchestrator/` | Multi-step task orchestration patterns |
 | `paper-reading/` | Deep, structured analysis and critique of academic papers |
 | `pdf-reader/` | PDF text extraction, search, and rendering (requires Python venv) |
@@ -133,7 +156,17 @@ Role definitions for specialized subagents stored in the `agents/` folder:
 | `productivity/grilling/` | Stress-tests plans and decisions through relentless, interactive questioning |
 | `reddit/` | Reddit content fetching |
 | `stop-slop/` | Reduce verbose/filler language in responses |
+| `summarize/` | Faithful summaries of web pages, PDFs, Word/RTF/ODT, EPUB, and text, including long documents |
+| `tmux/` | Drive REPLs, debuggers, TUIs, and dev servers through a private tmux session |
 | `ts-rules/` | TypeScript best practices — 63 rules across 19 categories (any safety, narrowing, type design, generics, async, config, TS 7 migration) |
+
+### Prompt templates
+
+Markdown prompts stored in the `prompts/` folder, available as slash commands:
+
+| Template | Description |
+|----------|-------------|
+| `discuss.md` | `/discuss <topic>`: talk an idea or problem through before any code changes |
 
 ### Themes
 
@@ -161,3 +194,8 @@ Optional system tools:
 brew install yt-dlp ffmpeg
 ```
 Used by `youtube-search/` and `video-extract/`.
+
+```bash
+brew install tmux poppler gh
+```
+Used by the `tmux/` skill, by the `summarize/` skill for PDFs (`pdftotext`), and by `/review pr` (`gh`). When installed, `pandoc` lets `summarize/` read EPUB (and DOCX/RTF/ODT on Linux, where `textutil` is not available), and `markitdown` adds PowerPoint, Excel, and other formats.
