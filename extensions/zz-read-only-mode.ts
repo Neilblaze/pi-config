@@ -202,17 +202,9 @@ export default function readOnlyModeExtension(pi: ExtensionAPI) {
 		};
 	});
 
+	// session_start also fires for /new, /resume, and /fork (event.reason); pi 0.65 removed the
+	// separate session_switch / session_fork events.
 	pi.on("session_start", async (_event, ctx) => {
-		if (enabled) applyReadOnlyTools(pi);
-		updateUi(pi, ctx, enabled);
-	});
-
-	pi.on("session_switch", async (_event, ctx) => {
-		if (enabled) applyReadOnlyTools(pi);
-		updateUi(pi, ctx, enabled);
-	});
-
-	pi.on("session_fork", async (_event, ctx) => {
 		if (enabled) applyReadOnlyTools(pi);
 		updateUi(pi, ctx, enabled);
 	});

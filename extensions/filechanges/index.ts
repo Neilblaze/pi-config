@@ -517,20 +517,13 @@ export default function (pi: ExtensionAPI) {
 		updateUi(ctx);
 	}
 
-	// Rebuild state on any session/branch navigation events
+	// Rebuild state on any session/branch navigation events. session_start also fires for
+	// /new, /resume, and /fork (event.reason); pi 0.65 removed session_switch / session_fork.
 	pi.on("session_start", async (_event, ctx) => {
 		await rebuildFromSession(ctx);
 	});
 
-	pi.on("session_switch", async (_event, ctx) => {
-		await rebuildFromSession(ctx);
-	});
-
 	pi.on("session_tree", async (_event, ctx) => {
-		await rebuildFromSession(ctx);
-	});
-
-	pi.on("session_fork", async (_event, ctx) => {
 		await rebuildFromSession(ctx);
 	});
 
