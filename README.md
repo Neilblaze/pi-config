@@ -186,6 +186,8 @@ Root `package.json` provides shared dependencies used by single-file extensions.
 
 The pi packages (`@earendil-works/pi-coding-agent`, `pi-ai`, `pi-tui`) are there for editor types and type-checking only. At runtime pi supplies its own copies, so their versions don't need to match your installed pi.
 
+`pnpm check` type-checks every extension with `tsc --noEmit` (TypeScript 7, settings in `tsconfig.json`). Install the directory extensions' deps first (Quick start step 3), or their imports are reported as missing.
+
 Extensions with local npm deps:
 - `bash-guard/`
 - `filechanges/`
