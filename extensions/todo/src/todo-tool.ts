@@ -3,7 +3,7 @@
  * its result `details` is what `replayFromBranch` reads back.
  */
 
-import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { buildToolResult } from "./format.ts";
 import { applyTaskMutation } from "./reducer.ts";
 import { commitState, getState } from "./store.ts";

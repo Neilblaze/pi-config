@@ -23,7 +23,7 @@
  *   restricted, for example in read-only mode.
  * - The goal is saved in the session, so it survives /resume and follows /tree and /fork.
  */
-import type { AgentEndEvent, ExtensionAPI, ExtensionContext } from "@mariozechner/pi-coding-agent";
+import type { AgentEndEvent, ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 
 const STATE_ENTRY = "goal-state";
 const MESSAGE_TYPE = "goal";

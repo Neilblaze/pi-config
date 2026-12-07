@@ -1,7 +1,7 @@
 {
   "lastChangelogVersion": "0.70.6",
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-5.5",
+  "defaultModel": "gpt-6.2-sol",
   "theme": "github-dark-default",
   "hideThinkingBlock": false,
   "defaultThinkingLevel": "low"

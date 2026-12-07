@@ -18,7 +18,7 @@
  *   Other platforms do nothing.
  */
 import { basename } from "node:path";
-import type { AgentEndEvent, ExtensionAPI, ExtensionContext } from "@mariozechner/pi-coding-agent";
+import type { AgentEndEvent, ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 
 const DEFAULT_MIN_SECONDS = 15;
 const POLL_MS = 250;

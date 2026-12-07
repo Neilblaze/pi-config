@@ -15,7 +15,7 @@
  * and refs are resolved to commit hashes so the review covers exactly what was chosen.
  * The model is told to review only and not to modify anything.
  */
-import type { ExtensionAPI, ExtensionCommandContext } from "@mariozechner/pi-coding-agent";
+import type { ExtensionAPI, ExtensionCommandContext } from "@earendil-works/pi-coding-agent";
 
 const KEYWORDS = ["uncommitted", "staged", "branch", "commit", "pr"];
 // Characters git allows in everyday refs and revision suffixes (main, origin/main, v1.2, HEAD~3,

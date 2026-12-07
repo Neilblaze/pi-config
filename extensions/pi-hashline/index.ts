@@ -1,4 +1,4 @@
-import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { registerEditTool } from "./src/edit.ts";
 import { registerReadTool } from "./src/read.ts";
 

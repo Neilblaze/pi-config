@@ -13,8 +13,8 @@
  * - Re-registers the allowed tools with the built-in read-only implementations
  * - State is in-memory only and resets when pi restarts/reloads
  */
-import type { ExtensionAPI, ExtensionContext } from "@mariozechner/pi-coding-agent";
-import { createFindTool, createGrepTool, createLsTool, createReadTool } from "@mariozechner/pi-coding-agent";
+import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { createFindTool, createGrepTool, createLsTool, createReadTool } from "@earendil-works/pi-coding-agent";
 
 const COMMAND_NAME = "read-only";
 const STATUS_KEY = "read-only-mode";

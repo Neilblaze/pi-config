@@ -2,6 +2,8 @@
 
 Personal [pi](https://github.com/badlogic/pi) configuration — extensions, skills, and themes.
 
+Requires pi 0.74 or newer. Extensions import from `@earendil-works/*`, which pi 0.73 and older don't provide: there those extensions either fail to load or pick up a mismatched copy from `node_modules`. The default model in `settings.json` (`openai-codex/gpt-6.2-sol`) needs pi 1.6 or newer.
+
 ## Quick start
 
 1. Clone this repo to `~/.pi/agent` (fresh setup) **or** copy individual pieces into your existing config.
@@ -181,6 +183,8 @@ Markdown prompts stored in the `prompts/` folder, available as slash commands:
 ## Dependencies
 
 Root `package.json` provides shared dependencies used by single-file extensions. Directory extensions manage their own deps via local `package.json` files.
+
+The pi packages (`@earendil-works/pi-coding-agent`, `pi-ai`, `pi-tui`) are there for editor types and type-checking only. At runtime pi supplies its own copies, so their versions don't need to match your installed pi.
 
 Extensions with local npm deps:
 - `bash-guard/`

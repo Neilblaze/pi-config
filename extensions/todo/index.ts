@@ -5,7 +5,7 @@
  * events (session_start / session_compact / session_tree) to replay state from the branch.
  */
 
-import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { replayFromBranch } from "./src/replay.ts";
 import { replaceState } from "./src/store.ts";
 import { registerTodoTool } from "./src/todo-tool.ts";
