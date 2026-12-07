@@ -36,7 +36,7 @@ For each extension found:
 **Single-file extensions (`.ts` in `extensions/`):**
 - Read the file
 - Check imports — are all imported packages available in root `package.json`?
-- Does it use `@mariozechner/pi-coding-agent` API correctly? (registerCommand, registerTool, on() hooks, etc.)
+- Does it use `@earendil-works/pi-coding-agent` API correctly? (registerCommand, registerTool, on() hooks, etc.)
 - Are there any obvious runtime issues? (undefined refs, missing null checks)
 
 **Directory extensions (`extensions/*/index.ts`):**

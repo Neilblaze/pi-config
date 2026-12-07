@@ -3,7 +3,7 @@ import type {
   ToolCallEvent,
   ToolResultEvent,
   ToolResultEventResult,
-} from "@mariozechner/pi-coding-agent";
+} from "@earendil-works/pi-coding-agent";
 import { spawnSync } from "child_process";
 
 const RTK_BIN = process.env.RTK_BIN || "rtk";

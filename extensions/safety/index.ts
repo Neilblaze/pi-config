@@ -7,7 +7,7 @@
  *     `event.input`. Returning `{ block: true, reason }` is surfaced by pi.
  */
 
-import type { ExtensionAPI, ToolCallEvent } from "@mariozechner/pi-coding-agent";
+import type { ExtensionAPI, ToolCallEvent } from "@earendil-works/pi-coding-agent";
 
 const DANGEROUS_BASH_TOOLS = new Set(["bash", "runInTerminal", "shell", "terminal"]);
 

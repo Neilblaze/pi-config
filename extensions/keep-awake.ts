@@ -15,7 +15,7 @@
  * - Set PI_KEEP_AWAKE=off to start disabled. Does nothing on platforms other than macOS.
  */
 import { type ChildProcess, spawn } from "node:child_process";
-import type { ExtensionAPI, ExtensionContext } from "@mariozechner/pi-coding-agent";
+import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 
 const STATUS_KEY = "keep-awake";
 const POLL_MS = 250;

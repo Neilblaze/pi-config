@@ -2,7 +2,7 @@
  * Registers the `/todos` slash command. Prints visible tasks grouped by status.
  */
 
-import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { formatCommandTaskLine, formatStatusLabel } from "./format.ts";
 import { getState, selectTasksByStatus, selectTodoCounts } from "./store.ts";
 import type { TaskStatus } from "./types.ts";

@@ -8,6 +8,6 @@
 		"typebox": "^1.1.33"
 	},
 	"peerDependencies": {
-		"@mariozechner/pi-coding-agent": "*"
+		"@earendil-works/pi-coding-agent": "*"
 	}
 }
