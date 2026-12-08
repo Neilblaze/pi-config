@@ -1,6 +1,6 @@
 # pi-config
 
-Personal [pi](https://github.com/badlogic/pi) configuration — extensions, skills, and themes.
+Personal [pi](https://github.com/earendil-works/pi) configuration — extensions, skills, and themes.
 
 Requires pi 0.74 or newer. Extensions import from `@earendil-works/*`, which pi 0.73 and older don't provide: there those extensions either fail to load or pick up a mismatched copy from `node_modules`. The default model in `settings.json` (`openai-codex/gpt-6.2-sol`) needs pi 1.6 or newer.
 
@@ -60,8 +60,9 @@ Avoid cloning this repo directly into `~/.pi/agent` unless it is a fresh setup. 
 
 ## API keys & auth
 
-- **Firecrawl** — `FIRECRAWL_API_KEY` in `.env` (used by `firecrawl-search.ts`)
-- **Google Search** — `GOOGLE_SEARCH_API_KEY` and `GOOGLE_CSE_ID` env vars, or a local `auth.json` copied from `auth.example.json` (used by `web-search/` and `google-image-search/`)
+- **Firecrawl** — `FIRECRAWL_API_KEY` in the environment or in `~/.pi/agent/.env` (used by `firecrawl-search.ts`)
+- **Google Search** — `GOOGLE_SEARCH_API_KEY` (or `GOOGLE_API_KEY`) and `GOOGLE_CSE_ID` (or `GOOGLE_CUSTOM_SEARCH_ENGINE_ID`) env vars, or an `auth.json` in the extension's folder copied from its `auth.example.json` (used by `web-search/` and `google-image-search/`)
+- **Gemini** — pi's Google provider key, set with `/login` or `GEMINI_API_KEY` (used by `video-extract/`)
 
 ## Environment variables
 
@@ -73,7 +74,16 @@ All optional:
 | `PI_NOTIFY_MIN_SECONDS` | `15` | `notify.ts`: only notify for work that took at least this long |
 | `PI_KEEP_AWAKE` | on | `keep-awake.ts`: set to `off` to start disabled |
 | `PI_GOAL_MAX_CONTINUES` | `10` | `goal.ts`: automatic continuations in a row before the goal pauses (1-100) |
-| `PI_SOURCE_CACHE` | `~/.cache/pi-sources` | `library-source/` skill: where repository checkouts are cached |
+| `PI_SOURCE_CACHE` | `$XDG_CACHE_HOME/pi-sources`, else `~/.cache/pi-sources` | `library-source/` skill: where repository checkouts are cached |
+| `PI_RTK_DISABLE` | off | `rtk-wrap/`: set to `1` to turn the extension off |
+| `PI_RTK_NO_REWRITE` | off | `rtk-wrap/`: set to `1` to stop rewriting bash commands with `rtk rewrite` |
+| `PI_RTK_NO_COMPACT` | off | `rtk-wrap/`: set to `1` to stop compacting `bash`, `read`, `grep`, `find`, and `ls` output |
+| `PI_RTK_NO_ANSI` | off | `rtk-wrap/`: set to `1` to keep ANSI color codes in tool output |
+| `PI_RTK_NO_GREP_GROUP` | off | `rtk-wrap/`: set to `1` to stop grouping `grep` matches by file |
+| `PI_RTK_MAX_CHARS` | `12000` | `rtk-wrap/`: characters of tool output to keep (1000-200000) |
+| `PI_RTK_MAX_LINES` | `0` (no limit) | `rtk-wrap/`: lines of tool output to keep |
+| `RTK_BIN` | `rtk` | `rtk-wrap/`: path to the `rtk` binary |
+| `PI_USER_BASH_SHELL` | `$SHELL` if it is zsh, else `/bin/zsh` | `zsh-user-bash.ts`: shell that runs your `!` commands |
 
 > [!NOTE]
 > On macOS, `notify.ts` sends notifications through `osascript`. If none appear, allow notifications for "Script Editor" in System Settings > Notifications, then run `/notify test`.
@@ -89,15 +99,15 @@ All optional:
 | `budget-guard/` | Hook | Counter that hard-caps subagent tool calls (max 100) to prevent runaway processes |
 | `context.ts` | Command | Visualize context window usage as a colored grid (`/context`) |
 | `copy-all.ts` | Command | Copy all messages to clipboard (`/copy-all`) |
-| `custom-header.ts` | UI | Static ASCII art session header |
+| `custom-header.ts` | UI | Static ASCII art session header (`/builtin-header` restores pi's own) |
 | `diff.ts` | Command | Show files changed by last agent run, open in Zed (`/diff`) |
-| `filechanges/` | Hook | Track file changes across agent runs |
+| `filechanges/` | Hook | Track file changes across agent runs (`/filechanges`, `/filechanges-accept`, `/filechanges-decline`) |
 | `firecrawl-search.ts` | Tool | Web search & scrape via Firecrawl API |
-| `flow-title.ts` | UI | Animated blue gradient session header (alternative to `custom-header.ts`) |
+| `flow-title.ts` | UI | Animated blue gradient session header, alternative to `custom-header.ts` (`/flow-title`, `/flow-title-builtin`) |
 | `goal.ts` | Command | Standing goal pi keeps working toward until it is achieved, blocked, or paused (`/goal`) |
 | `google-image-search/` | Tool | Google image search |
 | `keep-awake.ts` | Hook | Keeps macOS from idle-sleeping while pi works (`/keep-awake`) |
-| `md-link.ts` | Command | Link a markdown file for collaborative editing (`/link-md`) |
+| `md-link.ts` | Command | Link a markdown file for collaborative editing (`/link-md`, `/unlink-md`, `/send-diff` or `/sd`) |
 | `memory.ts` | Command | Persistent project memory via `MEMORY.md` (`/memory`) |
 | `notify.ts` | Hook | Desktop notification when pi finishes a long run (`/notify`) |
 | `opencode-zen-login.ts` | Provider | OpenCode Zen API key provider registration |
@@ -114,7 +124,7 @@ All optional:
 | `web-search/` | Tool | Google Custom Search integration |
 | `yeet.ts` | Command | Add, commit, push in one command (`/yeet`) |
 | `youtube-search/` | Tool | YouTube video search |
-| `zsh-user-bash.ts` | Hook | Run pi bash commands through user's zsh |
+| `zsh-user-bash.ts` | Hook | Run your `!` / `!!` shell commands through zsh instead of bash |
 | `zz-read-only-mode.ts` | Command | Hard-enforced read-only mode (`/read-only`) |
 
 <br/>
