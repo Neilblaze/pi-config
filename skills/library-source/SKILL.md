@@ -55,7 +55,7 @@ SKILL_DIR/scripts/fetch.sh OWNER/REPO v1.2.3
 
 - The repository can be `owner/repo` (GitHub), `host/owner/repo`, an `https://` URL, or an ssh URL. URLs exactly as `npm view` prints them (`git+https://…`, `github:owner/repo`) and GitHub `/tree/<ref>` or `/blob/<ref>` links work too.
 - The ref can be a branch, a tag, or a full 40-character commit hash. Leave it out to get the default branch.
-- Checkouts are shallow (depth 1) and cached in `~/.cache/pi-sources/<host>/<path>/<ref>` (override with `PI_SOURCE_CACHE`). A second request returns the cached copy at once.
+- Checkouts are shallow (depth 1) and cached in `<cache>/<host>/<path>/<ref>`, where `<cache>` is `$PI_SOURCE_CACHE`, else `$XDG_CACHE_HOME/pi-sources`, else `~/.cache/pi-sources`. A second request returns the cached copy at once.
 - `--refresh` updates a cached branch checkout to the latest remote state. Tags and commits never change, so they do not need it.
 - The script refuses anything that is not plain https or ssh, never waits on a password prompt, and stops with a clear message when a repository or ref does not exist. For private repositories it uses the user's existing git credentials.
 

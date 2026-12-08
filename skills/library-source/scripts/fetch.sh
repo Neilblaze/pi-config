@@ -18,8 +18,9 @@ Usage: fetch.sh [--refresh] <repository> [ref]
 
 --refresh   update an existing cached checkout to the latest remote state
 
-Checkouts live in $PI_SOURCE_CACHE (default ~/.cache/pi-sources), one directory per
-repository and ref. Treat them as read-only; other sessions may be reading them.
+Checkouts live in $PI_SOURCE_CACHE (default $XDG_CACHE_HOME/pi-sources, else
+~/.cache/pi-sources), one directory per repository and ref. Treat them as read-only;
+other sessions may be reading them.
 EOF
 	exit 2
 }
