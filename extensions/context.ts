@@ -525,7 +525,6 @@ export default function (pi: ExtensionAPI) {
 					overlayOptions: {
 						anchor: "center",
 						width: "80%",
-						maxWidth: 100,
 						minWidth: 40,
 						maxHeight: "90%",
 					},

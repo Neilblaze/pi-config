@@ -71,7 +71,7 @@ export default function (pi: ExtensionAPI) {
         "md-link",
         theme.fg("accent", "📄 ") + theme.fg("dim", path.basename(resolved))
       );
-      ctx.ui.notify(`Linked: ${resolved}`, "success");
+      ctx.ui.notify(`Linked: ${resolved}`, "info");
     },
   });
 
