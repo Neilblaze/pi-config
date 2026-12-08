@@ -6,6 +6,8 @@
     "lib": ["es2023"],
     "types": ["node"],
     "strict": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
     "noEmit": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
