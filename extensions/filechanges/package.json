@@ -6,6 +6,11 @@
     "diff": "^5.2.0"
   },
   "pi": {
-    "extensions": ["./index.ts"]
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "devDependencies": {
+    "@types/diff": "^5.2.3"
   }
 }

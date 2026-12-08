@@ -452,7 +452,7 @@ async function extractViaHttp(
 		}
 
 		const { document } = parseHTML(text);
-		const reader = new Readability(document as unknown as Document);
+		const reader = new Readability(document);
 		const article = reader.parse();
 
 		if (!article) {

@@ -3,8 +3,11 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import Firecrawl from "@mendable/firecrawl-js";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { StringEnum } from "@earendil-works/pi-ai";
 import { Type } from "typebox";
+
+// Same schema StringEnum builds ({ type: "string", enum }); pi-ai's StringEnum
+// typings leave the param untyped inside Type.Object, Type.Unsafe keeps it typed.
+const SEARCH_SOURCES = ["web", "news", "images"] as const;
 
 function readEnvValue(name: string) {
   if (process.env[name]) return process.env[name];
@@ -69,12 +72,12 @@ export default function (pi: ExtensionAPI) {
     parameters: Type.Object({
       query: Type.String({ description: "The web search query." }),
       limit: Type.Optional(Type.Number({ description: "Maximum number of results to return. Defaults to 5.", minimum: 1, maximum: 20 })),
-      source: Type.Optional(StringEnum(["web", "news", "images"] as const)),
+      source: Type.Optional(Type.Unsafe<(typeof SEARCH_SOURCES)[number]>({ type: "string", enum: SEARCH_SOURCES })),
       scrapeResults: Type.Optional(Type.Boolean({ description: "Whether to scrape result pages and include markdown. Defaults to false." })),
     }),
     async execute(_toolCallId, params, signal, onUpdate) {
       try {
-        onUpdate?.({ content: [{ type: "text", text: `Searching Firecrawl for: ${params.query}` }] });
+        onUpdate?.({ content: [{ type: "text", text: `Searching Firecrawl for: ${params.query}` }], details: undefined });
 
         const client = createClient();
         const result = await client.search(params.query, {
@@ -118,7 +121,7 @@ export default function (pi: ExtensionAPI) {
     }),
     async execute(_toolCallId, params, signal, onUpdate) {
       try {
-        onUpdate?.({ content: [{ type: "text", text: `Scraping page with Firecrawl: ${params.url}` }] });
+        onUpdate?.({ content: [{ type: "text", text: `Scraping page with Firecrawl: ${params.url}` }], details: undefined });
 
         const client = createClient();
         const document = await client.scrape(params.url, {

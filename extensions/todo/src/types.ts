@@ -2,7 +2,7 @@
  * Schema, constants, and shared types for the todo extension.
  */
 
-import { Type, type Static } from "@sinclair/typebox";
+import { Type, type Static } from "typebox";
 
 export const TOOL_NAME = "todo";
 export const COMMAND_NAME = "todos";

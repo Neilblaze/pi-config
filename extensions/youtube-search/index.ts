@@ -190,6 +190,7 @@ export default function (pi: ExtensionAPI) {
 						text: `Searching YouTube for "${query}" (up to ${maxResults} results)…`,
 					},
 				],
+				details: undefined,
 			});
 
 			// ---------------------------------------------------------------

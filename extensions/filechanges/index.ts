@@ -293,7 +293,7 @@ export default function (pi: ExtensionAPI) {
 
 		if (ctx.hasUI) {
 			if (errors.length === 0) {
-				ctx.ui.notify(`filechanges: declined changes for ${reverted} file(s).`, "success");
+				ctx.ui.notify(`filechanges: declined changes for ${reverted} file(s).`, "info");
 			} else {
 				ctx.ui.notify(
 					`filechanges: declined with ${errors.length} error(s). Run /filechanges to inspect; see console for details.`,
@@ -325,7 +325,7 @@ export default function (pi: ExtensionAPI) {
 
 		const count = tracked.size;
 		await clearLog(ctx, "accept");
-		if (ctx.hasUI) ctx.ui.notify(`filechanges: accepted changes for ${count} file(s).`, "success");
+		if (ctx.hasUI) ctx.ui.notify(`filechanges: accepted changes for ${count} file(s).`, "info");
 	}
 
 	function parseCommandArgs(args: string | undefined): string[] {

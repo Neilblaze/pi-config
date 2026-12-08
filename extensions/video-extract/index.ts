@@ -55,11 +55,7 @@ interface VideoFrame {
 	timestamp: string;
 }
 
-interface FrameResult {
-	data?: string;
-	mimeType?: string;
-	error?: string;
-}
+type FrameResult = { data: string; mimeType: string } | { error: string };
 
 interface ExtractedContent {
 	url: string;
@@ -1209,12 +1205,7 @@ export default function (pi: ExtensionAPI) {
 				throw new Error(result.error);
 			}
 
-			const content: Array<{
-				type: string;
-				text?: string;
-				data?: string;
-				mimeType?: string;
-			}> = [];
+			const content: Array<{ type: "text"; text: string } | { type: "image"; data: string; mimeType: string }> = [];
 
 			// Add frames first
 			if (result.frames?.length) {

@@ -62,7 +62,8 @@ export default function activate(pi: ExtensionAPI) {
 			const creds = loadCredentials();
 			if (!creds) {
 				return {
-					content: [{ type: "text", text: `Error: Missing Google Custom Search credentials. Set GOOGLE_SEARCH_API_KEY and GOOGLE_CSE_ID, or create ${AUTH_PATH} from auth.example.json. Get credentials from https://developers.google.com/custom-search/v1/introduction` }]
+					content: [{ type: "text", text: `Error: Missing Google Custom Search credentials. Set GOOGLE_SEARCH_API_KEY and GOOGLE_CSE_ID, or create ${AUTH_PATH} from auth.example.json. Get credentials from https://developers.google.com/custom-search/v1/introduction` }],
+					details: undefined,
 				};
 			}
 			const { apiKey, cseId } = creds;
@@ -71,7 +72,8 @@ export default function activate(pi: ExtensionAPI) {
 				const results = await searchGoogleImages(query, maxResults, apiKey, cseId);
 				if (results.length === 0) {
 					return {
-						content: [{ type: "text", text: `No images found for query: ${query}` }]
+						content: [{ type: "text", text: `No images found for query: ${query}` }],
+						details: undefined,
 					};
 				}
 
@@ -96,7 +98,8 @@ export default function activate(pi: ExtensionAPI) {
 			} catch (err: unknown) {
 				const msg = err instanceof Error ? err.message : String(err);
 				return {
-					content: [{ type: "text", text: `Error: Google Image Search failed: ${msg}` }]
+					content: [{ type: "text", text: `Error: Google Image Search failed: ${msg}` }],
+					details: undefined,
 				};
 			}
 		},
